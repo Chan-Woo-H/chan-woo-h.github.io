@@ -4,7 +4,7 @@
 title:           "Chanwoo Hwang"
 author:          "Chanwoo Hwang"     # used to bold your name in author lists
 name_ko:         "황찬우 黃粲友"      # Hangul and Hanja, shown small under the English name
-tagline:         "AI Security · Biometrics"   # browser-tab title only
+tagline:         "AI Security · Hanyang University"
 role:            "Ph.D. Student (Integrated M.S.–Ph.D.)"
 affiliation:     "Hanyang University"
 affiliation_url: "https://www.hanyang.ac.kr/english/"
@@ -12,7 +12,7 @@ lab:             "Cryptology & Algorithm Lab"
 lab_url:         "https://cryptology-algorithm-lab.github.io/"
 advisor:         "Jae Hong Seo"
 advisor_url:     "https://sites.google.com/site/jhsbhs/"
-description:     "Chanwoo Hwang — Ph.D. student at Hanyang University studying AI security through what models learn from data: the geometry of learned representations, and when and why their decisions can be trusted."
+description:     "Chanwoo Hwang (황찬우) is a Ph.D. student at Hanyang University studying AI security, biometric privacy, and the robustness of learned representations."
 
 # Contact / scholarly links — leave "" to hide a link
 email:    "aa5568@hanyang.ac.kr"
@@ -44,6 +44,12 @@ sass:
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+# Keep the verification file public for Search Console, but omit it from sitemap.xml.
+defaults:
+  - scope:
+      path: "googleac69ae1aa465abc5.html"
+    values:
+      sitemap: false
 exclude:
   - README.md
   - tools

@@ -56,3 +56,31 @@ layout: default
     {% for p in selected %}{% include publication.html pub=p card=true %}{% endfor %}
   </div>
 </section>
+
+{% assign profiles = '' | split: ',' %}
+{% assign profile_keys = 'scholar orcid dblp linkedin github' | split: ' ' %}
+{% for key in profile_keys %}
+  {% if site[key] and site[key] != '' %}{% assign profiles = profiles | push: site[key] %}{% endif %}
+{% endfor %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": {{ '/#person' | absolute_url | jsonify }},
+    "name": {{ site.author | jsonify }},
+    {% if site.name_ko != '' %}"alternateName": {{ site.name_ko | split: ' ' | jsonify }},{% endif %}
+    "url": {{ page.url | absolute_url | jsonify }},
+    {% if site.photo != '' %}"image": {{ site.photo | absolute_url | jsonify }},{% endif %}
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": {{ site.affiliation | jsonify }},
+      "url": {{ site.affiliation_url | jsonify }}
+    },
+    "knowsAbout": {{ site.data.research | map: 'name' | unshift: 'AI Security' | jsonify }},
+    "sameAs": {{ profiles | jsonify }}
+  }
+}
+</script>
