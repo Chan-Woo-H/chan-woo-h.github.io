@@ -31,6 +31,7 @@
   type: conference
   title: "Casting the Net! Revisiting MasterFace Impersonation Attacks"
   authors: ["Seunghun Paik", "Sunpill Kim", "Chanwoo Hwang", "Jae Hong Seo"]
+  equal: ["Seunghun Paik", "Sunpill Kim"]
   short: "CCS"
   venue: "ACM Conference on Computer and Communications Security (CCS)"
   year: 2026
