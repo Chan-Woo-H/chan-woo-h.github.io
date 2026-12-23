@@ -385,6 +385,7 @@ html[data-theme="light"] .i-sun, html[data-theme="dark"] .i-moon { display: none
   .pub-fig { aspect-ratio: 16 / 10; }
   .news-item { grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 13px 0; }
   .news-item .news-text { grid-column: 1 / -1; }
+  .news-list--home .news-item:nth-child(n+4) { display: none; }  /* home only; the rest is on the News page */
   .q-title { font-size: 1.14rem; }
   .q-papers li { grid-template-columns: minmax(0, 1fr); gap: 1px; }
   .pub-list .pub { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -395,5 +396,10 @@ html[data-theme="light"] .i-sun, html[data-theme="dark"] .i-moon { display: none
   .topnav-links a { padding: 0 7px; font-size: .86rem; }
   .topnav .theme-toggle { width: 32px; height: 32px; }
   .layer-grid { grid-template-columns: minmax(0, 1fr); }
+  /* Phones: small picture beside the question, papers underneath. */
+  .layer-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 4px 14px; padding: 14px 14px 8px; }
+  .layer-card .q-art { grid-row: 1 / span 2; align-self: start; margin: 2px 0 0; border: 1px solid var(--line-soft); border-radius: 8px; }
+  .layer-card > span:not(.q-art) { margin-left: 0; margin-right: 0; }
+  .layer-card .theme-papers { grid-column: 1 / -1; margin-top: 8px; }
   .q-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }

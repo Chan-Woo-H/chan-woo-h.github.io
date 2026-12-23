@@ -3,17 +3,17 @@
 # and to its illustration (_includes/art/<id>.svg; motion in the SVG and assets/js/research-art.js).
 - id: recognition
   name: "Security of Recognition Systems"
-  blurb: "When face and speaker recognition systems accept an impostor, and why."
+  blurb: "When does a recognition system accept an impostor, and why?"
   text: "A recognition system maps a face or a voice to a point in a representation space and compares points by similarity. I study how the structure of this space enables impersonation, under the level of access that deployed systems provide."
 - id: privacy
   name: "Biometric Data Protection"
-  blurb: "What stored templates and trained models reveal, and how to protect them."
+  blurb: "What do stored templates and trained models reveal, and how can we protect them?"
   text: "A face template is a point in the representation space, and the original face can be reconstructed from it. I work on protecting templates while keeping them searchable, on analyzing whether existing protections are irreversible, and on preventing face images from being learned without consent."
 - id: robustness
   name: "Certified Robustness"
-  blurb: "When a recognition decision can be proven not to change."
+  blurb: "When can a recognition decision be proven not to change?"
   text: "A recognition decision depends on the similarity between two points, so its robustness is determined by how far a perturbation of the input can move them. I study conditions under which this movement is provably bounded, and the resulting trade-off with accuracy."
 - id: deepfake
   name: "Deepfakes & Generative AI"
-  blurb: "How publicly available generative AI affects deepfake detection."
+  blurb: "How reliable is deepfake detection when anyone can use generative AI?"
   text: "Deepfake detectors are largely shaped by prior benchmarks, whereas deployed chatbots can assess, explain, and refine an image on request. I study how this mismatch affects detection in practice."

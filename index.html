@@ -7,9 +7,8 @@ layout: default
 <section class="block intro" id="about">
   <p class="lede">I study AI security by asking <em>what a model actually learns</em> from its data.</p>
   <div class="bio">
-    <p>I am a Ph.D. student in the integrated <span class="nb">M.S.–Ph.D.</span> course of the Department of Mathematics at Hanyang University, majoring in Applied Mathematics. I am advised by Prof.&nbsp;{% if site.advisor_url != "" %}<a href="{{ site.advisor_url }}" target="_blank" rel="noopener">{{ site.advisor }}</a>{% else %}{{ site.advisor }}{% endif %} in the {% if site.lab_url != "" %}<a href="{{ site.lab_url }}" target="_blank" rel="noopener">{{ site.lab }}</a>{% else %}{{ site.lab }}{% endif %}.</p>
-    <p>A trained model turns the world into geometry: inputs become points in a representation space shaped by its training data. I see security questions as questions about that space: why an attack works, what a model gives away, and what can be guaranteed.</p>
-    <p>I start from the structure, characterizing the representation first so that methods follow from it. Stress-testing a model is one way I find where our understanding breaks. The goal is to know when and why we can trust what it has learned.</p>
+    <p>I am an integrated <span class="nb">M.S.–Ph.D.</span> student at Hanyang University’s Department of Mathematics, majoring in Applied Mathematics. My advisor is Prof.&nbsp;{% if site.advisor_url != "" %}<a href="{{ site.advisor_url }}" target="_blank" rel="noopener">{{ site.advisor }}</a>{% else %}{{ site.advisor }}{% endif %}, who leads the {% if site.lab_url != "" %}<a href="{{ site.lab_url }}" target="_blank" rel="noopener">{{ site.lab }}</a>{% else %}{{ site.lab }}{% endif %}.</p>
+    <p>A trained model maps each input to a point, and I view security through the resulting geometry. My work so far explains what similarity scores reveal, protects biometric data, and certifies when a decision is robust. My goal is to turn an understanding of why models fail into AI systems that are provably secure.</p>
   </div>
   <ul class="keywords" aria-label="Research areas">
     <li>AI Security</li><li>Biometrics</li>
@@ -21,7 +20,7 @@ layout: default
     <h2 class="block-title">News</h2>
     <a class="block-more" href="{{ '/news/' | relative_url }}">All news →</a>
   </div>
-  <ul class="news-list reveal">
+  <ul class="news-list news-list--home reveal">
     {% for n in news limit: site.news_on_home %}{% include news-item.html item=n %}{% endfor %}
   </ul>
 </section>
@@ -52,7 +51,7 @@ layout: default
     <a class="block-more" href="{{ '/publications/' | relative_url }}">All publications →</a>
   </div>
   <p class="block-note"><sup class="eq">†</sup> equal contribution</p>
-  {% assign selected = pubs | where: "selected", true %}
+  {% assign selected = pubs | where_exp: "p", "p.home" | sort: "home" %}
   <div class="pub-grid">
     {% for p in selected %}{% include publication.html pub=p card=true %}{% endfor %}
   </div>

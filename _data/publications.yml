@@ -6,7 +6,7 @@
 #   type:     conference | journal | manuscript
 #   short:    venue chip text            venue: full venue line
 #   equal:    authors marked with † (equal contribution)
-#   selected: true  -> also featured on the homepage
+#   home:     position on the homepage; (co-)first-author papers first (omit to leave it off)
 #   thread:   research thread id from _data/research.yml
 #   nick:     short name on the homepage theme card (omit to leave it off)
 #   finding:  shown on the Research page; checked against the paper
@@ -19,7 +19,7 @@
   short: "ICLR"
   venue: "International Conference on Learning Representations (ICLR)"
   year: 2027
-  selected: true
+  home: 1
   thread: recognition
   nick: "Query-free generation"
   finding: "Generates faces that show a race or gender different from the reference while the target model accepts them as the same identity, by composing the gallery representations of that class nearest to the reference. Without querying the target, success rates reach up to 94.3% on AWS Rekognition and 95.0% on Tencent Cloud at default thresholds."
@@ -35,7 +35,7 @@
   short: "CCS"
   venue: "ACM Conference on Computer and Communications Security (CCS)"
   year: 2026
-  selected: true
+  home: 5
   thread: recognition
   nick: "MasterFaces"
   finding: "Formulates MasterFace attacks as a maximum coverage problem over the template space. Legitimate access to commercial APIs raises impersonation rates by up to 9.5× over those expected from the false match rate, within at most 30 authentication trials."
@@ -53,7 +53,7 @@
   short: "NeurIPS"
   venue: "Conference on Neural Information Processing Systems (NeurIPS)"
   year: 2025
-  selected: true
+  home: 6
   thread: recognition
   nick: "Non-adaptive generation"
   finding: "Shows that faces sharing an attribute form a subsphere of the feature space, and uses it to generate adversarial faces without adaptive queries. A single query of 100 face images achieves a success rate of over 93% against AWS CompareFaces at its default threshold."
@@ -73,7 +73,7 @@
   short: "ICCV"
   venue: "IEEE/CVF International Conference on Computer Vision (ICCV)"
   year: 2025
-  selected: true
+  home: 7
   thread: privacy
   nick: "Encrypted face search (IDFace)"
   finding: "Proposes a template transformation and a space-efficient encoding for face identification under homomorphic encryption. Searching one million encrypted templates takes 126 ms, a 2× overhead over plaintext search."
@@ -130,12 +130,12 @@
   short: "SPL"
   venue: "IEEE Signal Processing Letters, vol. 33"
   year: 2026
-  selected: true
+  home: 2
   thread: privacy
   nick: "Unlearnable examples"
   finding: "Proposes an unlearnable example generator for open-set face recognition. Imperceptible noise induces shortcuts in the embedding space, which prevents a model trained on the protected faces from learning their semantic features."
   tldr: "Imperceptible noise that prevents open-set face recognition models from learning semantic features from protected faces."
-  teaser: "/assets/img/pubs/spl26.jpg"   # Fig. 1, upper (scenario) panel
+  teaser: "/assets/img/pubs/spl26-stacked.jpg"  # Fig. 1, upper panel; its two halves stacked
   teaser_alt: "The defender perturbs face data before publishing; a model trained on it fails on clean faces"
   links:
     code: "https://github.com/Cryptology-Algorithm-Lab/FacePoison"
@@ -177,7 +177,7 @@
   short: "Under review"
   venue: "Manuscript under review"
   year: 2026
-  selected: true
+  home: 3
   thread: recognition
   nick: "Speaker impersonation"
   finding: "Trains an inverse model that maps speaker embeddings back to speech and aligns its latent space with the speaker recognition system. A subspace-projection attack reaches up to 91.65% success using 50 queries."
@@ -195,8 +195,12 @@
   short: "Under review"
   venue: "Manuscript under review"
   year: 2026
+  home: 4
   thread: deepfake
   nick: "Chatbots and deepfake detection"
   finding: "Shows that commercial chatbots state explicit authenticity criteria, which can be reused as objectives for refining an image. With benign prompts, the refined images evade deepfake detectors while preserving identity."
+  tldr: "Commercial chatbots state how they judge authenticity, and benign requests based on those criteria produce images that evade deepfake detectors while preserving identity."
+  teaser: "/assets/img/pubs/naive.jpg"  # Fig. 2, refined and original images
+  teaser_alt: "A deepfake image and its refined version, which preserves the identity"
   links:
     arxiv: "https://arxiv.org/abs/2603.10504"
