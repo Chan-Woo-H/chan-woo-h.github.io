@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>
-    .tile { fill: #17181c; }
-    .mark { fill: #ffffff; }
-    @media (prefers-color-scheme: dark) { .tile { fill: #ebeae6; } .mark { fill: #0f1218; } }
-  </style>
-  <rect class="tile" width="64" height="64" rx="14"/>
-  <text class="mark" x="32" y="34" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" letter-spacing="-1">CH</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 5 55 55">
+  <title>CW</title>
+  <style>.c{stroke:#23262d}.from{stop-color:#1d4fa8}.to{stop-color:#4aa3f5}@media (prefers-color-scheme:dark){.c{stroke:#e4e7ec}.from{stop-color:#4a86e8}.to{stop-color:#9ccbff}}</style>
+  <linearGradient id="w" gradientUnits="userSpaceOnUse" x1="20" y1="42" x2="51" y2="14">
+    <stop class="from" offset="0"/><stop class="to" offset="1"/>
+  </linearGradient>
+  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path class="c" d="M38.71 15.13A21 21 0 1 0 46.05 46.93"/>
+    <path stroke="url(#w)" d="M19 27.5L25.2 42.5L31.8 29.5L38.4 42.5L51.5 13"/>
+  </g>
 </svg>
