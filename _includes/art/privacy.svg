@@ -1,0 +1,61 @@
+<svg class="art" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <style>
+    html[data-theme="dark"] .priv-scene { --art-bg:#A9B9D2; --art-ink:#14263F; --art-mid:#4A6A97; --art-pale:#C3CFE2; --art-paper:#E6ECF5; }
+  .priv-ridges, .priv-encoded, .priv-shackle, .priv-existing {
+    transform-box:fill-box; transform-origin:center;
+    transition:clip-path .24s ease-out, transform .24s ease-out, opacity .24s ease-out;
+  }
+  .priv-ridges { clip-path:inset(-3px); }
+  .priv-encoded { clip-path:inset(0 0 0 100%); }
+  .priv-shackle { transform-origin:10% 100%; }
+  @keyframes priv-lock {
+    0%,100% { transform:none; }
+    20%,72% { transform:translateY(-4px) rotate(-24deg); }
+  }
+  @keyframes priv-signal { 0%,100% { opacity:1; } 42% { opacity:.45; } }
+  @keyframes priv-hide { 0%,10%,100% { clip-path:inset(-3px); } 56%,81% { clip-path:inset(-3px 105% -3px -3px); } }
+  @keyframes priv-fill { 0%,10%,100% { clip-path:inset(0 0 0 100%); } 56%,81% { clip-path:inset(0); } }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .priv-existing { animation:priv-signal .38s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .priv-shackle { animation:priv-lock .91s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .priv-ridges { clip-path:inset(-3px 105% -3px -3px); transition:clip-path .54s .1s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .priv-encoded { clip-path:inset(0); transition:clip-path .54s .1s ease-out; }
+  }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    :is(.layer-card.in, .question.in) .priv-existing { animation:priv-signal .38s ease-out; }
+    :is(.layer-card.in, .question.in) .priv-shackle { animation:priv-lock .91s ease-out; }
+    :is(.layer-card.in, .question.in) .priv-ridges { animation:priv-hide 1s ease-out; }
+    :is(.layer-card.in, .question.in) .priv-encoded { animation:priv-fill 1s ease-out; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .priv-scene * { animation:none !important; transition:none !important; }
+  }
+  </style>
+  <g class="priv-scene">
+    <rect width="360" height="200" fill="var(--art-bg, #F2F4F8)"/>
+    <rect x="66" y="24" width="182" height="128" rx="12" fill="var(--art-pale, #D9E2EF)"/>
+    <rect x="78" y="34" width="182" height="128" rx="12" fill="var(--art-mid, #6F8FB8)"/>
+    <rect x="90" y="44" width="182" height="128" rx="12" fill="var(--art-paper, #FFFFFF)"/>
+    <g class="priv-ridges" fill="none" stroke="var(--art-ink, #1F3A5F)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M126 76Q141 58 166 58 M117 114C117 88 138 67 166 67
+        M114 132C131 110 118 76 166 76 M121 139C142 116 127 85 166 85
+        M129 145C154 120 135 94 166 94 M138 150C165 125 145 103 166 103
+        M149 154Q166 138 166 113"/>
+    </g>
+    <g transform="translate(173 58)">
+      <g class="priv-encoded">
+        <path fill="var(--art-ink, #1F3A5F)" d="M-16 0h12v12h-12Z M-32 16h12v12h-12Z M-16 32h12v12h-12Z M-48 48h12v12h-12Z M-32 64h12v12h-12Z M-16 80h12v12h-12Z"/>
+        <path fill="var(--art-mid, #6F8FB8)" d="M-32 0h12v12h-12Z M-16 16h12v12h-12Z M-48 32h12v12h-12Z M-32 48h12v12h-12Z M-16 64h12v12h-12Z M-48 80h12v12h-12Z M-64 64h12v12h-12Z"/>
+        <path fill="var(--art-pale, #D9E2EF)" d="M-48 16h12v12h-12Z M-32 32h12v12h-12Z M-64 48h12v12h-12Z M-16 48h12v12h-12Z M-48 64h12v12h-12Z M-32 80h12v12h-12Z"/>
+      </g>
+      <g class="priv-existing">
+      <path fill="var(--art-ink, #1F3A5F)" d="M0 0h12v12H0Z M0 32h12v12H0Z M16 64h12v12H16Z M0 80h12v12H0Z"/>
+      <path fill="var(--art-mid, #6F8FB8)" d="M16 0h12v12H16Z M0 16h12v12H0Z M0 48h12v12H0Z M32 32h12v12H32Z M16 80h12v12H16Z"/>
+      <path fill="var(--art-pale, #D9E2EF)" d="M16 16h12v12H16Z M32 0h12v12H32Z M48 16h12v12H48Z M16 32h12v12H16Z M32 48h12v12H32Z M32 64h12v12H32Z M0 64h12v12H0Z"/>
+      </g>
+    </g>
+    <path class="priv-shackle" fill="var(--art-ink, #1F3A5F)" fill-rule="evenodd" d="M239 140V123a19 19 0 0 1 38 0V140H269V123a11 11 0 0 0-22 0V140Z"/>
+    <rect x="229" y="131" width="58" height="47" rx="9" fill="var(--art-ink, #1F3A5F)"/>
+    <path fill="var(--art-paper, #FFFFFF)" d="M255 155a6 6 0 1 1 6 0v9h-6Z"/>
+  </g>
+</svg>

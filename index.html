@@ -1,0 +1,59 @@
+---
+layout: default
+---
+{% assign pubs = site.data.publications %}
+{% assign news = site.data.news | sort: "date" | reverse %}
+
+<section class="block intro" id="about">
+  <p class="lede">I study AI security by asking <em>what a model actually learns</em> from its data.</p>
+  <div class="bio">
+    <p>I am a Ph.D. student in the integrated <span class="nb">M.S.–Ph.D.</span> course of the Department of Mathematics at Hanyang University, majoring in Applied Mathematics. I am advised by Prof.&nbsp;{% if site.advisor_url != "" %}<a href="{{ site.advisor_url }}" target="_blank" rel="noopener">{{ site.advisor }}</a>{% else %}{{ site.advisor }}{% endif %} in the {% if site.lab_url != "" %}<a href="{{ site.lab_url }}" target="_blank" rel="noopener">{{ site.lab }}</a>{% else %}{{ site.lab }}{% endif %}.</p>
+    <p>A trained model turns the world into geometry: inputs become points in a representation space shaped by its training data. I see security questions as questions about that space: why an attack works, what a model gives away, and what can be guaranteed.</p>
+    <p>I start from the structure, characterizing the representation first so that methods follow from it. Stress-testing a model is one way I find where our understanding breaks. The goal is to know when and why we can trust what it has learned.</p>
+  </div>
+  <ul class="keywords" aria-label="Research areas">
+    <li>AI Security</li><li>Biometrics</li>
+  </ul>
+</section>
+
+<section class="block" id="news">
+  <div class="block-head reveal">
+    <h2 class="block-title">News</h2>
+    <a class="block-more" href="{{ '/news/' | relative_url }}">All news →</a>
+  </div>
+  <ul class="news-list reveal">
+    {% for n in news limit: site.news_on_home %}{% include news-item.html item=n %}{% endfor %}
+  </ul>
+</section>
+
+<section class="block" id="research">
+  <div class="block-head reveal">
+    <h2 class="block-title">Research</h2>
+    <a class="block-more" href="{{ '/research/' | relative_url }}">Research overview →</a>
+  </div>
+  <div class="layer-grid">
+    {% for t in site.data.research %}
+    {% assign tp = pubs | where: "thread", t.id %}
+    <a class="layer-card reveal" href="{{ '/research/' | relative_url }}#{{ t.id }}">
+      <span class="q-art">{% capture art %}art/{{ t.id }}.svg{% endcapture %}{% include {{ art }} %}</span>
+      <span class="theme-name">{{ t.name }}</span>
+      <span class="theme-blurb">{{ t.blurb }}</span>
+      <span class="theme-papers">{% for p in tp %}{% if p.nick %}
+        <span class="theme-paper"><span>{{ p.nick }}</span><span class="theme-venue">{% if p.type == "manuscript" %}Preprint{% else %}{{ p.short }} {{ p.year }}{% endif %}</span></span>{% endif %}{% endfor %}
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block" id="publications">
+  <div class="block-head reveal">
+    <h2 class="block-title">Selected Publications</h2>
+    <a class="block-more" href="{{ '/publications/' | relative_url }}">All publications →</a>
+  </div>
+  <p class="block-note"><sup class="eq">†</sup> equal contribution</p>
+  {% assign selected = pubs | where: "selected", true %}
+  <div class="pub-grid">
+    {% for p in selected %}{% include publication.html pub=p card=true %}{% endfor %}
+  </div>
+</section>

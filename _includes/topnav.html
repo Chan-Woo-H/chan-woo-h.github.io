@@ -1,0 +1,12 @@
+{% assign nav = "/:Home,/research/:Research,/publications/:Publications,/news/:News" | split: "," %}
+<nav class="topnav" aria-label="Pages">
+  <div class="topnav-links">
+    {% for item in nav %}{% assign kv = item | split: ":" %}
+    <a href="{{ kv[0] | relative_url }}"{% if page.url == kv[0] %} class="active" aria-current="page"{% endif %}>{{ kv[1] }}</a>
+    {% endfor %}
+  </div>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9Z"/></svg>
+  </button>
+</nav>

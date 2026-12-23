@@ -1,0 +1,77 @@
+<svg class="art" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <style>
+    html[data-theme="dark"] .rec-scene { --art-bg:#A9B9D2; --art-ink:#14263F; --art-mid:#4A6A97; --art-pale:#C3CFE2; --art-paper:#E6ECF5; }
+  .rec-scan, .rec-pulse { opacity:0; }
+  .rec-live, .rec-stored, .rec-scan, .rec-verdict, .rec-tick, .rec-pulse {
+    transform-box:fill-box; transform-origin:center;
+    transition:opacity .23s ease-out, transform .23s ease-out, stroke-dashoffset .23s ease-out;
+  }
+  .rec-tick { stroke-dasharray:1; }
+  @keyframes rec-read {
+    0% { opacity:0; transform:translateY(0); }
+    6%,29% { opacity:1; }
+    36%,100% { opacity:0; transform:translateY(71px); }
+  }
+  @keyframes rec-speak {
+    0%,100% { transform:scaleY(1); }
+    33% { transform:scaleY(.55); }
+    70% { transform:scaleY(1.18); }
+  }
+  @keyframes rec-send {
+    0%,32% { opacity:0; transform:translateX(0); }
+    36%,57% { opacity:1; }
+    62%,100% { opacity:0; transform:translateX(66px); }
+  }
+  @keyframes rec-confirm {
+    0%,57% { opacity:0; transform:scale(.78); }
+    76%,100% { opacity:1; transform:scale(1); }
+  }
+  @keyframes rec-draw {
+    0%,72% { stroke-dashoffset:1; }
+    100% { stroke-dashoffset:0; }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .rec-live { animation:rec-speak .36s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .rec-scan { animation:rec-read .94s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .rec-pulse { animation:rec-send .94s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .rec-stored { animation:rec-speak .30s .49s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .rec-verdict { animation:rec-confirm .94s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .rec-tick { animation:rec-draw .94s ease-out; }
+  }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    :is(.layer-card.in, .question.in) .rec-live { animation:rec-speak .36s ease-out; }
+    :is(.layer-card.in, .question.in) .rec-scan { animation:rec-read .94s ease-out; }
+    :is(.layer-card.in, .question.in) .rec-pulse { animation:rec-send .94s ease-out; }
+    :is(.layer-card.in, .question.in) .rec-stored { animation:rec-speak .30s .49s ease-out; }
+    :is(.layer-card.in, .question.in) .rec-verdict { animation:rec-confirm .94s ease-out; }
+    :is(.layer-card.in, .question.in) .rec-tick { animation:rec-draw .94s ease-out; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rec-scene * { animation:none !important; transition:none !important; }
+  }
+  </style>
+  <g class="rec-scene">
+    <rect width="360" height="200" fill="var(--art-bg, #F2F4F8)"/>
+    <g fill="none" stroke="var(--art-ink, #1F3A5F)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M67 34H49Q39 34 39 44V62 M119 34H137Q147 34 147 44V62
+               M39 138V156Q39 166 49 166H67 M147 138V156Q147 166 137 166H119"/>
+      <path d="M147 100H213"/>
+    </g>
+    <path fill="var(--art-mid, #6F8FB8)" transform="translate(93 83) scale(.70)" d="M-29-19Q-29-50 0-50T29-19Q29-5 34 0Q36 4 31 4H11V10L33 19Q46 24 48 43Q49 50 42 50H-42Q-49 50-48 43Q-46 24-33 19L-11 10V4H-31Q-36 4-34 0Q-29-5-29-19Z"/>
+    <path class="rec-scan" d="M51 47H135" stroke="var(--art-ink, #1F3A5F)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="rec-live" fill="none" stroke="var(--art-mid, #6F8FB8)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+      d="M53 140H59 M65 136V144 M72 129V151 M79 124V156 M86 133V147
+         M93 137V143 M100 131V149 M107 127V153 M114 134V146 M121 137V143 M127 140H133"/>
+    <rect x="213" y="34" width="108" height="132" rx="12" fill="var(--art-pale, #D9E2EF)"/>
+    <rect x="219" y="40" width="96" height="120" rx="7" fill="var(--art-paper, #FFFFFF)"/>
+    <path fill="var(--art-ink, #1F3A5F)" transform="translate(267 83) scale(.70)" d="M-23-25Q-24-41-10-46Q0-50 15-50Q15-45 12-42Q25-40 23-22L21-11Q19-3 10 3V10L33 19Q46 24 48 43Q49 50 42 50H-42Q-49 50-48 43Q-46 24-33 19L-10 10V3Q-19-3-21-11Z"/>
+    <path class="rec-stored" fill="none" stroke="var(--art-ink, #1F3A5F)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+      d="M227 140H233 M239 137V143 M246 134V146 M253 129V151 M260 136V144
+         M267 132V148 M274 124V156 M281 130V150 M288 135V145 M295 137V143 M301 140H307"/>
+    <circle class="rec-pulse" cx="147" cy="100" r="5" fill="var(--art-mid, #6F8FB8)"/>
+    <g class="rec-verdict">
+      <circle cx="180" cy="100" r="21" fill="var(--art-ink, #1F3A5F)"/>
+      <path class="rec-tick" pathLength="1" d="M170 100L177 107L190 93" fill="none" stroke="var(--art-paper, #FFFFFF)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+{% assign home = '/' | relative_url %}
+<aside class="side" aria-label="Profile">
+  <div class="side-inner">
+    <a class="side-photo" href="{{ home }}" aria-label="Home">
+      {% if site.photo != "" %}<img src="{{ site.photo | relative_url }}" alt="Portrait of {{ site.title }}" width="415" height="558">{% else %}<span class="monogram">CH</span>{% endif %}
+    </a>
+    <div class="side-id">
+      <p class="side-name"><a href="{{ home }}">{{ site.title }}</a></p>
+      {% if site.name_ko != "" %}<p class="side-name-ko" lang="ko">{{ site.name_ko }}</p>{% endif %}
+      <p class="side-role">{{ site.role }}</p>
+      <p class="side-affil">{% if site.lab_url != "" %}<a href="{{ site.lab_url }}" target="_blank" rel="noopener">{{ site.lab }}</a>{% else %}{{ site.lab }}{% endif %}<br><a href="{{ site.affiliation_url }}" target="_blank" rel="noopener">{{ site.affiliation }}</a></p>
+      <p class="side-advisor">Advisor: {% if site.advisor_url != "" %}<a href="{{ site.advisor_url }}" target="_blank" rel="noopener">Prof. {{ site.advisor }}</a>{% else %}Prof. {{ site.advisor }}{% endif %}</p>
+    </div>
+
+    <div class="side-links">
+      {% if site.cv != "" %}<a class="cv-btn" href="{{ site.cv | relative_url }}" target="_blank" rel="noopener">{% include icon.html name="cv" %}<span>CV</span></a>{% endif %}
+      <ul class="icon-links">
+        {% if site.email != "" %}<li><a href="mailto:{{ site.email }}" aria-label="Email" data-tip="Email">{% include icon.html name="mail" %}</a></li>{% endif %}
+        {% if site.scholar != "" %}<li><a href="{{ site.scholar }}" target="_blank" rel="noopener" aria-label="Google Scholar" data-tip="Scholar">{% include icon.html name="scholar" %}</a></li>{% endif %}
+        {% if site.dblp != "" %}<li><a href="{{ site.dblp }}" target="_blank" rel="noopener" aria-label="DBLP" data-tip="DBLP">{% include icon.html name="dblp" %}</a></li>{% endif %}
+        {% if site.orcid != "" %}<li><a href="{{ site.orcid }}" target="_blank" rel="noopener" aria-label="ORCID" data-tip="ORCID">{% include icon.html name="orcid" %}</a></li>{% endif %}
+        {% if site.github != "" %}<li><a href="{{ site.github }}" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">{% include icon.html name="github" %}</a></li>{% endif %}
+        {% if site.linkedin != "" %}<li><a href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn">{% include icon.html name="linkedin" %}</a></li>{% endif %}
+      </ul>
+    </div>
+
+  </div>
+</aside>
+

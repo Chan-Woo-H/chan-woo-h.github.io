@@ -1,0 +1,6 @@
+{% assign n = include.item %}
+<li class="news-item">
+  <time class="news-date" datetime="{{ n.date | date: '%Y-%m' }}">{{ n.date | date: "%b %Y" }}</time>
+  <span class="news-tag news-tag--{{ n.tag }}">{{ n.tag | capitalize }}</span>
+  <span class="news-text">{{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
+</li>

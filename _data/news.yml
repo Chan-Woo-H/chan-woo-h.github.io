@@ -1,0 +1,106 @@
+# News, newest first by `date`. Only year+month are shown; the day sets the order within a month.
+# The lab homepage is the reference: when it has a card for an item, use that card's date.
+#   [lab]  = C&A Lab homepage card (upstream master a1dd843, checked 2026-12-22)
+#   [cv]   = CV_CW (Dec 2026), month only, so day 01     [arx]  = arXiv id (YYMM), month only
+#   [sp]   = co-author Seunghun Paik's news page
+# Markdown is allowed in `text`. `tag`: paper | award | talk | project | career
+
+# ===== 2026 =====
+- date: 2026-12-18   # [lab]
+  tag: paper
+  text: "Our paper *Query-Free Adversarial Face Generation via Reference-Conditioned Composition* has been accepted to **ICLR 2027**."
+- date: 2026-12-01   # [cv]
+  tag: award
+  text: "I received the **HY-IAA Outstanding AI Research Award** from the Hanyang Institute of Advanced Artificial Intelligence."
+- date: 2026-11-27   # [lab]
+  tag: talk
+  text: "I will present a poster on *Non-Adaptive Adversarial Face Generation* at the **HY-IAA AI Research Spotlight**."
+- date: 2026-09-01   # [cv] Fall 2026
+  tag: career
+  text: "I am serving as a Teaching Fellow for *Math Project Based Learning (Trustworthy AI)*."
+- date: 2026-08-30   # [lab]
+  tag: project
+  text: "I am joining *Foundations of Certifiably Robust AI against Adversarial Attacks*, selected for the **NRF** Strategic Basic Research Program, as a participating researcher."
+- date: 2026-08-01   # [sp][arx 2608]
+  tag: paper
+  text: "Our CCS 2026 paper *Casting the Net! Revisiting MasterFace Impersonation Attacks* is&nbsp;on&nbsp;[arXiv](https://arxiv.org/abs/2608.06952)."
+- date: 2026-06-11   # [lab]
+  tag: paper
+  text: "Our paper *Toward Generating Unlearnable Examples for Open-Set Face Recognition* (co-first author) has been accepted to **IEEE Signal Processing Letters**."
+- date: 2026-04-10   # [lab]
+  tag: paper
+  text: "Our paper *Casting the Net! Revisiting MasterFace Impersonation Attacks* has been accepted to **ACM CCS 2026**."
+- date: 2026-04-03   # [lab]
+  tag: award
+  text: "*On the Reversibility of Locality-Sensitive Hashing-Based Biometric Template Protections* has been selected as an **Outstanding Paper** at Hanyang University."
+- date: 2026-03-02   # [arx 2603]
+  tag: paper
+  text: "New co-first-author preprint *Naïve Exposure of Generative AI Capabilities Undermines Deepfake Detection* is&nbsp;on&nbsp;[arXiv](https://arxiv.org/abs/2603.10504)."
+- date: 2026-03-01   # [sp][arx 2603]
+  tag: paper
+  text: "New first-author preprint *Scores Know Bob's Voice* — impersonating speakers from similarity scores alone — is&nbsp;on&nbsp;[arXiv](https://arxiv.org/abs/2603.02781)."
+
+# ===== 2025 =====
+- date: 2025-12-03   # [lab]
+  tag: paper
+  text: "Our paper *Toward Certifiably Robust Face Recognition: Analyses and Improvements* has been accepted to **IEEE T-BIOM**."
+- date: 2025-11-15   # [lab]
+  tag: paper
+  text: "Our paper *On the Reversibility of Locality-Sensitive Hashing-Based Biometric Template Protections* has been accepted to **IEEE TDSC**."
+- date: 2025-10-15   # [lab]
+  tag: talk
+  text: "I will give a talk on *Scores Know Bob's Voice* at the Hanyang University **Mathematics Colloquium**."
+- date: 2025-09-23   # [lab]
+  tag: award
+  text: "Two of our works — *Scores Know Bob's Voice* and *Non-Adaptive Adversarial Face Generation* — received **Special Awards** at the National Cryptographic Technology Contest."
+- date: 2025-09-19   # [lab]
+  tag: paper
+  text: "Our paper *Non-Adaptive Adversarial Face Generation* has been accepted to **NeurIPS 2025**."
+- date: 2025-09-07   # [lab]
+  tag: paper
+  text: "Our paper *A Survey of Model Inversion Attacks on Image Domain* has been accepted to **ICTC 2025**."
+- date: 2025-09-01   # [cv] Fall 2025
+  tag: career
+  text: "I am serving as Graduate Assistant Representative (Head TA) of the Department of Mathematics."
+- date: 2025-08-28   # [lab]
+  tag: project
+  text: "I have been selected for an **NRF** doctoral research grant as Principal Investigator: *Design Identity-Preserving Inverse Models: Exploring Vulnerabilities in Speaker Recognition Systems*."
+- date: 2025-07-01   # [cv]
+  tag: career
+  text: "Our U.S. patent application *Server and Method for Identifying Target User Thereof* (No. 18/598,233) has been filed."
+- date: 2025-06-26   # [lab]
+  tag: paper
+  text: "Our paper *IDFace: Face Template Protection for Efficient and Secure Identification* has been accepted to **ICCV 2025**."
+- date: 2025-02-27   # [lab]
+  tag: project
+  text: "I am joining *Adversarial Attacks and Security Analysis on Commercial Face Recognition APIs*, a **KIISC** project, as a participating researcher."
+
+# ===== 2024 =====
+- date: 2024-07-01   # [lab]
+  tag: paper
+  text: "Our paper *Towards Certifiably Robust Face Recognition* has been accepted to **ECCV 2024**."
+- date: 2024-06-07   # [lab]
+  tag: award
+  text: "*On the Certifiable Robustness of Face Recognition Systems* received the **Excellent Paper Award** at CISC-S 2024."
+- date: 2024-02-05   # [lab]
+  tag: career
+  text: "I will visit **I²R, A\\*STAR** (Singapore) as a research intern under the SIPGA award, from March to August 2024."
+
+# ===== 2023 =====
+- date: 2023-10-04   # [lab]
+  tag: award
+  text: "*IDFace* received the **Excellent Award** at the National Cryptographic Technology Contest."
+- date: 2023-09-26   # [lab]
+  tag: award
+  text: "I received the **Top Excellence Award** at the Cryptography Analysis Contest (Defense Intelligence Agency, Korea)."
+- date: 2023-03-01   # [cv]
+  tag: career
+  text: "I began the integrated M.S.–Ph.D. course of the Department of Mathematics at Hanyang University, majoring in Applied Mathematics, advised by Prof. Jae Hong Seo."
+- date: 2023-02-01   # [cv]
+  tag: career
+  text: "I graduated *cum laude* with a B.S. in Mathematics & Computer Science from Hanyang University."
+
+# ===== 2021 =====
+- date: 2021-11-29   # [lab][cv]
+  tag: career
+  text: "I joined the Cryptology & Algorithm Lab as an undergraduate researcher."

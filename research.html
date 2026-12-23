@@ -1,0 +1,37 @@
+---
+layout: default
+title: Research
+---
+{% assign pubs = site.data.publications %}
+<section class="block intro" id="research">
+  <h1 class="page-title">Research</h1>
+  <p class="page-lead reveal">I study what a learned representation reveals and what it can guarantee, across four themes.</p>
+  <div class="questions">
+    {% for t in site.data.research %}
+    <article class="question reveal" id="{{ t.id }}">
+      <div class="q-head">
+        <div class="q-art">{% capture art %}art/{{ t.id }}.svg{% endcapture %}{% include {{ art }} %}</div>
+        <div>
+          <h2 class="q-title">{{ t.name }}</h2>
+          <p class="q-text">{{ t.text }}</p>
+        </div>
+      </div>
+      {% assign tp = pubs | where: "thread", t.id %}
+      {% if tp.size > 0 %}
+      <ul class="q-papers">
+        {% for p in tp %}
+        {% assign plink = p.links.pdf | default: p.links.arxiv | default: p.links.doi %}
+        <li>
+          <span class="q-venue{% if p.type == 'journal' %} is-journal{% elsif p.type == 'manuscript' %} is-pre{% endif %}">{% if p.type == "manuscript" %}Preprint{% else %}{{ p.short }} {{ p.year }}{% endif %}</span>
+          <div class="q-paper">
+            <p class="q-paper-title">{% if plink %}<a href="{{ plink }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% if p.links.code %}&nbsp;<a class="q-code" href="{{ p.links.code }}" target="_blank" rel="noopener">Code</a>{% endif %}</p>
+            {% if p.finding %}<p class="q-finding">{{ p.finding }}</p>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>

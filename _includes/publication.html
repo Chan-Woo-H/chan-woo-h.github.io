@@ -1,0 +1,29 @@
+{% assign p = include.pub %}
+{% assign primary = p.links.pdf | default: p.links.arxiv | default: p.links.doi | default: p.links.code %}
+{% if p.type == "manuscript" %}{% assign vlabel = "Preprint" %}{% else %}{% assign vlabel = p.short %}{% endif %}
+<article class="pub pub--{{ p.type }}{% if include.card %} pub--card reveal{% unless p.teaser %} pub--nofig{% endunless %}{% endif %}" data-type="{{ p.type }}" data-thread="{{ p.thread }}">
+  {% if include.card and p.teaser %}
+  <figure class="pub-fig">
+    {% if primary %}<a href="{{ primary }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% endif %}<img src="{{ p.teaser | relative_url }}" alt="{{ p.teaser_alt | default: '' | escape }}" loading="lazy">{% if primary %}</a>{% endif %}
+  </figure>
+  {% endif %}
+  <div class="pub-meta">
+    <span class="venue venue--{{ p.type }}">{{ vlabel }}</span>
+    <span class="pub-year">{{ p.year }}</span>
+    {% unless include.card %}<span class="pub-id">{{ p.id }}</span>{% endunless %}
+  </div>
+  <div class="pub-main">
+    <h3 class="pub-title">{% if primary %}<a href="{{ primary }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+    <p class="pub-authors">{% for a in p.authors %}{% if a == site.author %}<span class="me">{{ a }}</span>{% else %}{{ a }}{% endif %}{% if p.equal contains a %}<sup class="eq" title="Equal contribution">†</sup>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+    {% unless include.card %}<p class="pub-venue">{{ p.venue }}</p>{% endunless %}
+    {% if include.card and p.tldr and p.tldr != "" %}<p class="pub-tldr">{{ p.tldr }}</p>{% endif %}
+    {% if p.links %}
+    <p class="pub-links">
+      {% if p.links.pdf %}<a href="{{ p.links.pdf }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+      {% if p.links.arxiv %}<a href="{{ p.links.arxiv }}" target="_blank" rel="noopener">arXiv</a>{% endif %}
+      {% if p.links.code %}<a href="{{ p.links.code }}" target="_blank" rel="noopener">Code</a>{% endif %}
+      {% if p.links.doi %}<a href="{{ p.links.doi }}" target="_blank" rel="noopener">DOI</a>{% endif %}
+    </p>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,60 @@
+<svg class="art" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <style>
+    html[data-theme="dark"] .rob-scene { --art-bg:#A9B9D2; --art-ink:#14263F; --art-mid:#4A6A97; --art-pale:#C3CFE2; --art-paper:#E6ECF5; }
+  .rob-coarse, .rob-fine {
+    transform-box:fill-box; transform-origin:center;
+    transition:transform .24s ease-out, opacity .24s ease-out;
+  }
+  @keyframes rob-perturb {
+    0%,100% { transform:none; }
+    30% { transform:translate(7px,-7px); }
+    66% { transform:translate(-8px,6px); }
+  }
+  @keyframes rob-shift {
+    0%,100% { transform:none; }
+    33% { transform:translate(-6px,6px); }
+    69% { transform:translate(7px,-8px); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .rob-scene:not(.rob-track) .rob-coarse { animation:rob-perturb .94s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .rob-scene:not(.rob-track) .rob-fine { animation:rob-shift .94s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .rob-track .rob-coarse { transform:translate(var(--rob-x),var(--rob-y)); transition-duration:.105s; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .rob-track .rob-fine { transform:translate(calc(-1 * var(--rob-y)),var(--rob-x)); transition-duration:.135s; }
+  }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    :is(.layer-card.in, .question.in) .rob-scene:not(.rob-track) .rob-coarse { animation:rob-perturb .94s ease-out; }
+    :is(.layer-card.in, .question.in) .rob-scene:not(.rob-track) .rob-fine { animation:rob-shift .94s ease-out; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rob-scene * { animation:none !important; transition:none !important; }
+  }
+  </style>
+  <g class="rob-scene">
+    <rect width="360" height="200" fill="var(--art-bg, #F2F4F8)"/>
+    <defs>
+      <g id="rob-photo">
+        <rect width="94" height="76" rx="9" fill="var(--art-paper, #FFFFFF)"/>
+        <rect x="6" y="6" width="82" height="64" rx="5" fill="var(--art-pale, #D9E2EF)"/>
+        <circle cx="64" cy="23" r="9" fill="var(--art-mid, #6F8FB8)"/>
+        <path fill="var(--art-mid, #6F8FB8)" d="M39 70L64 41Q67 38 70 41L88 59V65Q88 70 83 70Z"/>
+        <path fill="var(--art-ink, #1F3A5F)" d="M6 56L31 24Q34 20 37 24L71 70H11Q6 70 6 65Z"/>
+      </g>
+    </defs>
+    <rect x="40" y="26" width="280" height="131" rx="65.5"
+      fill="var(--art-pale, #D9E2EF)" stroke="var(--art-ink, #1F3A5F)" stroke-width="3"/>
+    <path d="M120 116V134Q120 143 129 143H231Q240 143 240 134V116"
+      fill="none" stroke="var(--art-ink, #1F3A5F)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <use href="#rob-photo" x="73" y="47"/>
+    <use href="#rob-photo" x="193" y="47"/>
+    <clipPath id="rob-crop"><rect x="199" y="53" width="82" height="64" rx="5"/></clipPath>
+    <g clip-path="url(#rob-crop)">
+      <g transform="translate(0 -5)">
+        <path class="rob-coarse" fill="var(--art-mid, #6F8FB8)" d="M210 67h7v7h-7Z M235 78h7v7h-7Z M218 106h7v7h-7Z
+      M268 90h7v7h-7Z M231 95h7v7h-7Z"/>
+        <path class="rob-fine" fill="var(--art-paper, #FFFFFF)" d="M250 73h7v7h-7Z M240 110h7v7h-7Z M210 97h7v7h-7Z M266 106h7v7h-7Z"/>
+      </g>
+    </g>
+    <path fill="var(--art-ink, #1F3A5F)" d="M180 124Q192 131 204 132V144Q204 165 180 177Q156 165 156 144V132Q168 131 180 124Z"/>
+    <path d="M169 148L177 156L191 141" fill="none" stroke="var(--art-paper, #FFFFFF)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

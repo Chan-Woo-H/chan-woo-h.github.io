@@ -1,0 +1,52 @@
+# ============================================================
+#  Personal homepage — edit THIS block, the site follows.
+# ============================================================
+title:           "Chanwoo Hwang"
+author:          "Chanwoo Hwang"     # used to bold your name in author lists
+name_ko:         "황찬우 黃粲友"      # Hangul and Hanja, shown small under the English name
+tagline:         "AI Security · Biometrics"   # browser-tab title only
+role:            "Ph.D. Student (Integrated M.S.–Ph.D.)"
+affiliation:     "Hanyang University"
+affiliation_url: "https://www.hanyang.ac.kr/english/"
+lab:             "Cryptology & Algorithm Lab"
+lab_url:         "https://cryptology-algorithm-lab.github.io/"
+advisor:         "Jae Hong Seo"
+advisor_url:     "https://sites.google.com/site/jhsbhs/"
+description:     "Chanwoo Hwang — Ph.D. student at Hanyang University studying AI security through what models learn from data: the geometry of learned representations, and when and why their decisions can be trusted."
+
+# Contact / scholarly links — leave "" to hide a link
+email:    "aa5568@hanyang.ac.kr"
+scholar:  "https://scholar.google.com/citations?user=bSCzSXoAAAAJ"
+github:   "https://github.com/Chan-Woo-H"
+orcid:    "https://orcid.org/0009-0008-0789-1316"
+dblp:     "https://dblp.org/pid/392/3666.html"
+linkedin: "https://www.linkedin.com/in/chanwoo-hwang"
+cv:       "/assets/cv.pdf"
+cv_updated: "Dec 2026"
+
+# Single accent colour (one place changes the whole site).
+accent:   "#1f3a5f"
+
+# Profile photo (optional) — drop a file in assets/img/ and set the path.
+photo:    "/assets/img/profile.jpg"   # leave "" to show a monogram instead
+
+# How many news items the homepage shows before "Past news".
+news_on_home: 5
+
+# ---- Build settings (rarely touched) ----
+url:      "https://chan-woo-h.github.io"
+baseurl:  ""
+lang:     "en"
+markdown: kramdown
+permalink: pretty
+sass:
+  style: compressed
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - README.md
+  - tools
+  - Gemfile
+  - Gemfile.lock
+  - vendor

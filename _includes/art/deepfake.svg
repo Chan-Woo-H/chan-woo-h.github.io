@@ -1,0 +1,58 @@
+<svg class="art" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <style>
+    html[data-theme="dark"] .dfk-scene { --art-bg:#A9B9D2; --art-ink:#14263F; --art-mid:#4A6A97; --art-pale:#C3CFE2; --art-paper:#E6ECF5; }
+  .dfk-move, .dfk-star {
+    transform-box:fill-box; transform-origin:center;
+    transition:transform .245s ease-out;
+  }
+  @keyframes dfk-turn { from { transform:rotate(0); } to { transform:rotate(360deg); } }
+  @keyframes dfk-inspect {
+    0%,100% { transform:translate(0,0); }
+    52% { transform:translate(-69px,-14px); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .dfk-star { animation:dfk-turn .92s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .dfk-scene:not(.dfk-track) .dfk-move { animation:dfk-inspect .98s ease-out; }
+    :is(.layer-card:hover, .layer-card:focus-visible, .question .q-art:hover, .question:focus-within) .dfk-track .dfk-move { transform:translate(var(--dfk-x),var(--dfk-y)); transition-duration:.115s; }
+  }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    :is(.layer-card.in, .question.in) .dfk-star { animation:dfk-turn .92s ease-out; }
+    :is(.layer-card.in, .question.in) .dfk-scene:not(.dfk-track) .dfk-move { animation:dfk-inspect .98s ease-out; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dfk-scene * { animation:none !important; transition:none !important; }
+  }
+  </style>
+  <g class="dfk-scene">
+    <rect width="360" height="200" fill="var(--art-bg, #F2F4F8)"/>
+    <g transform="rotate(-4 156 100)">
+      <rect x="86" y="31" width="140" height="138" rx="7" fill="var(--art-paper, #FFFFFF)"/>
+      <rect x="95" y="40" width="122" height="109" rx="4" fill="var(--art-pale, #D9E2EF)"/>
+      <path fill="var(--art-mid, #6F8FB8)" transform="translate(156 96) scale(.98)" d="M-29-19Q-29-50 0-50T29-19Q29-5 34 0Q36 4 31 4H11V10L33 19Q46 24 48 43Q49 50 42 50H-42Q-49 50-48 43Q-46 24-33 19L-11 10V4H-31Q-36 4-34 0Q-29-5-29-19Z"/>
+    </g>
+    <g transform="translate(-11 -2)">
+      <clipPath id="dfk-glass"><circle class="dfk-move" cx="205" cy="101" r="43"/></clipPath>
+      <g clip-path="url(#dfk-glass)">
+        <rect x="58" y="13" width="220" height="154" fill="var(--art-bg, #F2F4F8)"/>
+        <path fill="var(--art-paper, #FFFFFF)" d="M95 35H238V167H95Z"/>
+        <path fill="var(--art-pale, #D9E2EF)" d="M106 46H227V145H106Z"/>
+        <path fill="var(--art-mid, #6F8FB8)" d="M117 145V123H139V112H128V101H139V68H150V57H161V46H172V57H161V145Z"/>
+        <path fill="var(--art-ink, #1F3A5F)" d="M139 79h11v11h-11Z M128 123h11v11h-11Z M150 101h11v11h-11Z"/>
+        <path fill="var(--art-pale, #D9E2EF)" d="M139 90h11v11h-11Z M139 134h11v11h-11Z"/>
+        <path fill="var(--art-mid, #6F8FB8)" d="M117 79h11v11h-11Z M106 112h11v11h-11Z"/>
+        <path fill="var(--art-paper, #FFFFFF)" d="M117 57h11v11h-11Z M128 101h11v11h-11Z"/>
+        <path fill="var(--art-pale, #D9E2EF)" d="M161 57H227V145H161Z"/>
+        <path fill="var(--art-mid, #6F8FB8)" d="M161 57H183V68H194V90H205V101H183V112H194V123H216V145H161Z"/>
+        <path fill="var(--art-ink, #1F3A5F)" d="M172 79h11v11h-11Z M194 90h11v11h-11Z M183 123h11v11h-11Z"/>
+        <path fill="var(--art-pale, #D9E2EF)" d="M183 68h11v11h-11Z M172 101h11v11h-11Z M194 134h11v11h-11Z"/>
+        <path fill="var(--art-mid, #6F8FB8)" d="M205 79h11v11h-11Z M194 112h11v11h-11Z M216 101h11v11h-11Z"/>
+        <path fill="var(--art-paper, #FFFFFF)" d="M205 101h11v11h-11Z M216 68h11v11h-11Z"/>
+      </g>
+      <g class="dfk-move">
+        <path fill="var(--art-ink, #1F3A5F)" d="M232 136L241 127L280 162Q288 169 281 176Q275 181 268 174Z"/>
+        <path fill="var(--art-ink, #1F3A5F)" fill-rule="evenodd" d="M157 101a48 48 0 1 0 96 0a48 48 0 1 0-96 0M164 101a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/>
+      </g>
+    </g>
+    <path class="dfk-star" fill="var(--art-ink, #1F3A5F)" d="M249 21Q252 39 270 42Q252 45 249 63Q246 45 228 42Q246 39 249 21Z"/>
+  </g>
+</svg>

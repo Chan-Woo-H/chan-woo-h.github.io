@@ -1,0 +1,16 @@
+---
+layout: default
+title: News
+---
+{% assign news = site.data.news | sort: "date" | reverse %}
+<section class="block intro" id="news">
+  <h1 class="page-title">News</h1>
+  {% assign years = "" | split: "" %}
+  {% for n in news %}{% assign y = n.date | date: "%Y" %}{% unless years contains y %}{% assign years = years | push: y %}{% endunless %}{% endfor %}
+  {% for y in years %}
+  <h2 class="news-year">{{ y }}</h2>
+  <ul class="news-list">
+    {% for n in news %}{% assign ny = n.date | date: "%Y" %}{% if ny == y %}{% include news-item.html item=n %}{% endif %}{% endfor %}
+  </ul>
+  {% endfor %}
+</section>

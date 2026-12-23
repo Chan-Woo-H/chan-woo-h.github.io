@@ -1,0 +1,33 @@
+---
+layout: default
+title: Publications
+---
+{% assign pubs = site.data.publications %}
+<section class="block intro" id="publications">
+  <h1 class="page-title">Publications</h1>
+  <p class="block-note"><sup class="eq">†</sup> equal contribution · ids follow my <a href="{{ site.cv | relative_url }}" target="_blank" rel="noopener">CV</a></p>
+
+  <div class="filters" id="pub-filters" hidden>
+    <div class="filter-row" role="group" aria-label="Filter by type">
+      <button type="button" data-filter="type" data-value="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="type" data-value="conference" aria-pressed="false">Conference</button>
+      <button type="button" data-filter="type" data-value="journal" aria-pressed="false">Journal</button>
+      <button type="button" data-filter="type" data-value="manuscript" aria-pressed="false">Preprint</button>
+    </div>
+  </div>
+
+  {% assign groups = "conference:Conference,journal:Journal,manuscript:Preprints" | split: "," %}
+  {% for g in groups %}
+    {% assign kv = g | split: ":" %}
+    {% assign list = pubs | where: "type", kv[0] %}
+    {% if list.size > 0 %}
+    <div class="pub-group" data-group>
+      <h2 class="pub-group-title">{{ kv[1] }}</h2>
+      <div class="pub-list">
+        {% for p in list %}{% include publication.html pub=p %}{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  {% endfor %}
+  <p class="filter-empty" hidden>No papers match both filters.</p>
+</section>
