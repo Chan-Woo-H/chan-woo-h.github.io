@@ -6,6 +6,9 @@
 # Markdown is allowed in `text`. `tag`: paper | award | talk | project | career
 
 # ===== 2026 =====
+- date: 2026-12-23   # [arx 2612.38662]
+  tag: paper
+  text: "Our ICLR 2027 paper *Query-Free Adversarial Face Generation via Reference-Conditioned Composition* is&nbsp;on&nbsp;[arXiv](https://arxiv.org/abs/2612.38662)."
 - date: 2026-12-18   # [lab]
   tag: paper
   text: "Our paper *Query-Free Adversarial Face Generation via Reference-Conditioned Composition* has been accepted to **ICLR 2027**."

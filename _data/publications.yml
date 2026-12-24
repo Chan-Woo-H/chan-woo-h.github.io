@@ -26,6 +26,8 @@
   tldr: "Generates faces of a chosen race or gender that the target model accepts as the reference identity, by composing nearby representations from a public gallery without any query."
   teaser: "/assets/img/pubs/iclr27.jpg"  # Fig. 3
   teaser_alt: "Attribute manifold on which gallery points nearest to the reference are composed, compared with global projection onto a PCA span"
+  links:
+    arxiv: "https://arxiv.org/abs/2612.38662"
 
 - id: C6
   type: conference
