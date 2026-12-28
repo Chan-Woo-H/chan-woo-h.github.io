@@ -6,14 +6,17 @@ description: "Conference papers, journal articles, and preprints by Chanwoo Hwan
 {% assign pubs = site.data.publications %}
 <section class="block intro" id="publications">
   <h1 class="page-title">Publications</h1>
-  <p class="block-note"><sup class="eq">†</sup> equal contribution · ids follow my <a href="{{ site.cv | relative_url }}" target="_blank" rel="noopener">CV</a></p>
+  <p class="block-note"><sup class="eq">†</sup> Equal contribution · Publication numbers correspond to my <a href="{{ site.cv | relative_url }}" target="_blank" rel="noopener">CV</a>.</p>
 
   <div class="filters" id="pub-filters" hidden>
     <div class="filter-row" role="group" aria-label="Filter by type">
-      <button type="button" data-filter="type" data-value="all" aria-pressed="true">All</button>
-      <button type="button" data-filter="type" data-value="conference" aria-pressed="false">Conference</button>
-      <button type="button" data-filter="type" data-value="journal" aria-pressed="false">Journal</button>
-      <button type="button" data-filter="type" data-value="manuscript" aria-pressed="false">Preprint</button>
+      <button type="button" data-filter="type" data-value="all" aria-pressed="true">All <span>{{ pubs.size }}</span></button>
+      {% assign types = "conference:Conference,journal:Journal,manuscript:Preprint" | split: "," %}
+      {% for type in types %}
+        {% assign pair = type | split: ":" %}
+        {% assign entries = pubs | where: "type", pair[0] %}
+        <button type="button" data-filter="type" data-value="{{ pair[0] }}" aria-pressed="false">{{ pair[1] }} <span>{{ entries.size }}</span></button>
+      {% endfor %}
     </div>
   </div>
 
@@ -30,5 +33,5 @@ description: "Conference papers, journal articles, and preprints by Chanwoo Hwan
     </div>
     {% endif %}
   {% endfor %}
-  <p class="filter-empty" hidden>No papers match both filters.</p>
+  <p class="filter-empty" hidden>No papers match this filter.</p>
 </section>

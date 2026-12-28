@@ -11,7 +11,7 @@ description: "Student council activities at Hanyang University’s College of Na
     <h1 class="page-title">Personal</h1>
     <a href="https://www.instagram.com/hyu_ns2026/" target="_blank" rel="noopener">Instagram archive <span aria-hidden="true">↗</span></a>
   </header>
-  <p class="personal-subtitle">College of Natural Sciences Student Council, Hanyang University</p>
+  <p class="personal-subtitle">I spent two years on the student council at Hanyang University’s College of Natural Sciences. Here’s a look at what we did together.</p>
   <section id="student-activities" aria-label="Student Activities">
     <div class="activity-tools">
       <a class="activity-tab" href="#personal" aria-current="location">Student Activities</a>
@@ -40,6 +40,7 @@ description: "Student council activities at Hanyang University’s College of Na
           <p><strong>{{ y.role }}</strong><span>{{ y.council }} · {{ y.term }} {{ y.year }}</span></p>
           <span class="term-count">{{ events.size }} collections · {{ posts.size }} covers</span>
         </header>
+        {% if y.summary %}<p class="term-summary">{{ y.summary | escape }}</p>{% endif %}
         <div class="activity-albums" hidden>
           <p class="activity-tips"><span class="wheel">Scroll over a cover to browse the collection. Click to open it.</span><span class="swipe">Swipe across a cover to browse. Tap to open the collection.</span></p>
           <button class="activity-feature" type="button" data-album="album-{{ y.year }}-{{ y.feature | slugify }}" aria-haspopup="dialog">
@@ -58,7 +59,7 @@ description: "Student council activities at Hanyang University’s College of Na
           {% for group in y.groups %}
           <section class="activity-group">
             <h3>{{ group.name }}</h3>
-            <ul class="activity-grid{% if group.events.size == 4 %} compact{% endif %}">
+            <ul class="activity-grid{% if group.compact %} compact{% endif %}">
               {% for name in group.events %}
                 {% assign items = posts | where: "event", name %}
                 {% assign cover = items | where: "lead", true | first %}

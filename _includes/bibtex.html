@@ -1,0 +1,23 @@
+{%- assign lb = "{" -%}
+{%- assign paper = include.paper -%}
+{%- assign kind = "inproceedings" -%}
+{%- if paper.type == "journal" -%}
+  {%- assign kind = "article" -%}
+  {%- assign volume = paper.venue | split: ", vol. " -%}
+  {%- assign issue = volume[1] | split: ", no. " -%}
+{%- elsif paper.type == "manuscript" -%}
+  {%- assign kind = "misc" -%}
+{%- endif -%}
+@{{ kind }}{{ lb }}{{ paper.authors.first | split: " " | last | slugify }}{{ paper.year }}{{ paper.id }},
+  title = {{ lb }}{{ lb }}{{ paper.title }}}},
+  author = {{ lb }}{{ paper.authors | join: " and " }}},
+{% if kind == "article" %}  journal = {{ lb }}{{ volume[0] }}},
+{% if issue[0] %}  volume = {{ lb }}{{ issue[0] }}},
+{% endif %}{% if issue[1] %}  number = {{ lb }}{{ issue[1] }}},
+{% endif %}{% elsif kind == "inproceedings" %}  booktitle = {{ lb }}{{ paper.venue }}},
+{% endif %}{% if paper.links.doi %}  doi = {{ lb }}{{ paper.links.doi | remove_first: "https://doi.org/" }}},
+{% elsif paper.links.arxiv %}  eprint = {{ lb }}{{ paper.links.arxiv | split: "/" | last }}},
+  archivePrefix = {arXiv},
+  url = {{ lb }}{{ paper.links.arxiv }}},
+{% endif %}  year = {{ lb }}{{ paper.year }}}
+}

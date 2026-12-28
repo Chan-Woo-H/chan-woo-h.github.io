@@ -1,22 +1,26 @@
 - year: 2022
   council: LINK
   role: Student Representative
+  summary: Alongside my work as a student representative, I served as office director on the planning team for the Go-Gong Festival.
   term: Jan – Dec
   feature: Go-Gong Festival
   month: May 2022
-  intro: I served as office director on the planning team for a festival that brought together four colleges at Hanyang.
+  intro: Students from four colleges ran booths, took the stage in a singing contest and competed in an esports tournament.
   left: Festival poster
   right: Festival recap
   groups:
     - name: Campus life
       events: [Eoullim Student Retreat, Autumn Sports Day, First-Year Orientation, Class Schedule Challenge, Student Club Fair, Campus Events]
     - name: Student services
+      compact: true
       events: [Exam Week Snacks, Student Services, Study Spaces, Academic Calendar]
     - name: Student council
+      compact: true
       events: [Council Recruitment, Student Feedback, Student Representatives, Council Elections]
 - year: 2021
   council: BOM
   role: Strategy Team Director
+  summary: I led the strategy team in my first year on the council. Together, we welcomed new students, hosted Online Games Week and invited students to design a logo for the college.
   term: Jan – Nov
   feature: College Logo Contest
   month: Apr – May 2021
@@ -25,8 +29,10 @@
   right: Winning designs
   groups:
     - name: Campus life
-      events: [Online Games Week, First-Year Orientation, Finding the Science Building, Student Dining Guide]
+      events: [Online Games Week, First-Year Orientation, Finding the Science Building]
     - name: Student services
-      events: [Exam Week Snacks, Student Services, Academic Calendar]
+      compact: true
+      events: [Student Dining Guide, Exam Week Snacks, Student Services, Academic Calendar]
     - name: Student council
+      compact: true
       events: [Student Survey, Council Recruitment and Fees, Council Elections]

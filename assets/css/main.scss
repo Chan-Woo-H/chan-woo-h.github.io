@@ -335,6 +335,18 @@ html[data-theme="light"] .i-sun, html[data-theme="dark"] .i-moon { display: none
 }
 .filter-row button:hover { border-color: var(--faint); color: var(--ink); }
 .filter-row button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.filter-row button span { margin-left: .15em; font-variant-numeric: tabular-nums; opacity: .8; }
+.copy-bib {
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  padding: 4px 0; margin: -4px 0; border: none; background: transparent;
+  font: inherit; color: var(--accent-ink);
+}
+.copy-bib:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bib-source {
+  display: block; width: 100%; padding: 12px; margin-top: 12px; resize: vertical;
+  font: .82rem/1.5 monospace; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--surface-solid); color: var(--ink);
+}
 .filter-empty { color: var(--muted); margin-top: 24px; }
 .pub-group-title { color: var(--accent-ink); font: 700 1.15rem var(--sans); margin: 40px 0 4px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .pub-list .pub { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 18px 0; border-bottom: 1px solid var(--line-soft); }
@@ -369,8 +381,16 @@ html[data-theme="light"] .i-sun, html[data-theme="dark"] .i-moon { display: none
   .side-id { margin: 0; grid-column: 2; }
   .side-name { font-size: 1.9rem; margin-bottom: 6px; }
   .side-links { grid-column: 1 / -1; margin-top: 18px; }
+  /* Keep the full profile on Home, with a short masthead on inner pages. */
+  .is-sub .side-inner { grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; padding: 18px 0; }
+  .is-sub .side-photo { width: 44px; height: 44px; }
+  .is-sub .side-name { font-size: clamp(1.2rem, 5.8vw, 1.6rem); margin: 0; }
+  .is-sub :is(.side-name-ko,.side-role,.side-affil,.side-advisor,.icon-links) { display: none; }
+  .is-sub .side-links { grid-column: 3; margin: 0; }
+  .is-sub .cv-btn { gap: 5px; padding: 0 11px; font-size: .8rem; }
   .topnav { margin: 0 calc(-1 * var(--gutter)) 40px; padding: 0 var(--gutter); border-top: 1px solid var(--line); }
   .topnav-links { margin-left: -8px; }
+  .is-sub .topnav { margin-bottom: 28px; }
   html { scroll-padding-top: calc(var(--tab-h) + 20px); }
   .content { padding-top: 0; }
 }
@@ -381,6 +401,9 @@ html[data-theme="light"] .i-sun, html[data-theme="dark"] .i-moon { display: none
   .side-affil { font-size: .84rem; }
   .side-name-ko { font-size: .8rem; margin-bottom: 6px; }
   .side-role { font-size: .78rem; }
+  .filter-row { gap: 5px; }
+  .filter-row button { font-size: .79rem; padding: 0 8px; min-height: 36px; }
+  .filter-row button span { margin-left: 0; }
   .pub--card { grid-template-columns: minmax(0, 1fr); padding: 14px; }
   .pub--card .pub-fig, .pub--card .pub-meta, .pub--card .pub-main { grid-column: 1; grid-row: auto; }
   .pub--card .pub-meta { padding: 6px 4px 0; }
@@ -408,4 +431,14 @@ html[data-theme="light"] .i-sun, html[data-theme="dark"] .i-moon { display: none
   .layer-card > span:not(.q-art) { margin-left: 0; margin-right: 0; }
   .layer-card .theme-papers { grid-column: 1 / -1; margin-top: 8px; }
   .q-head { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 374px) {
+  .topnav { padding-inline: 8px; gap: 4px; }
+  .topnav-links:has([data-personal]) { gap: 6px; }
+  .topnav-links a[data-personal] { padding-left: 2px; }
+  .filter-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .is-sub .side-inner { gap: 9px; }
+  .is-sub .side-photo { width: 38px; height: 38px; }
+  .keywords { font-size: .77rem; }
+  .keywords li + li::before { margin: 0 .35em; }
 }

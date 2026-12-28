@@ -11,7 +11,7 @@ layout: default
     <p>I am drawn to problems where a model works well but no one can yet say why. I look for answers in the structure of its representation space, and approach security the same way. My work so far explains what similarity scores reveal, protects biometric data, and certifies when a decision is robust. My goal is to turn this understanding into AI systems we can trust.</p>
   </div>
   <ul class="keywords" aria-label="Research areas">
-    <li>AI Security</li><li>Biometrics</li>
+    <li>AI Security</li><li>Trustworthy AI</li><li>Biometrics</li>
   </ul>
 </section>
 
@@ -79,7 +79,7 @@ layout: default
       "name": {{ site.affiliation | jsonify }},
       "url": {{ site.affiliation_url | jsonify }}
     },
-    "knowsAbout": {{ site.data.research | map: 'name' | unshift: 'AI Security' | jsonify }},
+    "knowsAbout": {{ site.data.research | map: 'name' | unshift: 'Biometrics' | unshift: 'Trustworthy AI' | unshift: 'AI Security' | jsonify }},
     "sameAs": {{ profiles | jsonify }}
   }
 }
