@@ -1,0 +1,109 @@
+---
+layout: default
+title: Personal
+permalink: /personal/
+description: "Student council activities at Hanyang University’s College of Natural Sciences in 2021 and 2022."
+---
+{% assign archive = site.data.student_activities %}
+{% assign years = site.data.student_years %}
+<section class="block intro" id="personal">
+  <header class="personal-heading">
+    <h1 class="page-title">Personal</h1>
+    <a href="https://www.instagram.com/hyu_ns2026/" target="_blank" rel="noopener">Instagram archive <span aria-hidden="true">↗</span></a>
+  </header>
+  <p class="personal-subtitle">College of Natural Sciences Student Council, Hanyang University</p>
+  <section id="student-activities" aria-label="Student Activities">
+    <div class="activity-tools">
+      <a class="activity-tab" href="#personal" aria-current="location">Student Activities</a>
+      <div role="group" aria-label="Filter by posting year" id="activity-years" hidden>
+        <button type="button" data-year="all" aria-pressed="true">All</button>
+        {% for y in years %}
+        <button type="button" data-year="{{ y.year }}" aria-pressed="false">{{ y.year }}</button>
+        {% endfor %}
+      </div>
+      <div role="group" class="activity-view" aria-label="View" hidden>
+        <button type="button" data-view="events" aria-pressed="true">By event</button>
+        <button type="button" data-view="covers" aria-pressed="false">All covers</button>
+      </div>
+      <span class="activity-progress" aria-hidden="true"></span>
+    </div>
+    {% for y in years %}
+      {% assign posts = archive | where: "year", y.year %}
+      {% assign events = posts | group_by: "event" %}
+      {% assign featured = posts | where: "event", y.feature %}
+      {% assign lead = featured | where: "lead", true | first %}
+      {% assign left = featured | where: "title", y.left | first %}
+      {% assign right = featured | where: "title", y.right | first %}
+      <section class="activity-year" data-year="{{ y.year }}" aria-labelledby="year-{{ y.year }}">
+        <header class="term">
+          <h2 id="year-{{ y.year }}">{{ y.year }}</h2>
+          <p><strong>{{ y.role }}</strong><span>{{ y.council }} · {{ y.term }} {{ y.year }}</span></p>
+          <span class="term-count">{{ events.size }} collections · {{ posts.size }} covers</span>
+        </header>
+        <div class="activity-albums" hidden>
+          <p class="activity-tips"><span class="wheel">Scroll over a cover to browse the collection. Click to open it.</span><span class="swipe">Swipe across a cover to browse. Tap to open the collection.</span></p>
+          <button class="activity-feature" type="button" data-album="album-{{ y.year }}-{{ y.feature | slugify }}" aria-haspopup="dialog">
+            <span class="feature-copy">
+              <small>{{ y.month }}</small>
+              <strong>{{ y.feature }}</strong>
+              <span>{{ y.intro }}</span>
+              <b>View {{ featured.size }} covers <span aria-hidden="true">→</span></b>
+            </span>
+            <span class="poster-fan" aria-hidden="true">
+              <img src="{{ left.cover | relative_url }}" alt="" width="640" height="640" loading="lazy">
+              <img src="{{ right.cover | relative_url }}" alt="" width="640" height="640" loading="lazy">
+              <img src="{{ lead.cover | relative_url }}" alt="" width="640" height="640">
+            </span>
+          </button>
+          {% for group in y.groups %}
+          <section class="activity-group">
+            <h3>{{ group.name }}</h3>
+            <ul class="activity-grid{% if group.events.size == 4 %} compact{% endif %}">
+              {% for name in group.events %}
+                {% assign items = posts | where: "event", name %}
+                {% assign cover = items | where: "lead", true | first %}
+                <li>
+                  <button type="button" class="activity-album" data-album="album-{{ y.year }}-{{ name | slugify }}" aria-haspopup="dialog">
+                    <span class="poster-stack"><img src="{{ cover.cover | relative_url }}" alt="" width="640" height="640" loading="lazy"></span>
+                    <strong>{{ name | escape }}</strong>
+                    <small>{{ items.size }} covers <span aria-hidden="true">→</span></small>
+                  </button>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+          {% endfor %}
+        </div>
+        <div class="activity-collections">
+          {% for event in events %}
+          <section class="activity-event" id="album-{{ y.year }}-{{ event.name | slugify }}">
+            <h3>{{ event.name | escape }}</h3>
+            <ul class="activity-grid">
+              {% for post in event.items %}
+              <li>
+                <a href="{{ post.url | escape }}" target="_blank" rel="noopener">
+                  <img src="{{ post.cover | relative_url }}" alt="" width="640" height="640" loading="lazy" decoding="async">
+                  <strong>{{ post.title | escape }} <span aria-hidden="true">↗</span></strong>
+                  <time datetime="{{ post.date }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+                </a>
+              </li>
+              {% endfor %}
+            </ul>
+          </section>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+    <a class="activity-top" href="#personal">Back to top ↑</a>
+  </section>
+</section>
+<dialog class="activity-dialog" aria-labelledby="album-title">
+  <header>
+    <div><small id="album-meta"></small><h2 id="album-title" aria-live="polite"></h2></div>
+    <button type="button" aria-label="Previous collection" data-step="-1">←</button>
+    <button type="button" aria-label="Next collection" data-step="1">→</button>
+    <form method="dialog"><button aria-label="Close collection" autofocus>×</button></form>
+  </header>
+  <div class="activity-body"></div>
+</dialog>
+<script src="{{ '/assets/js/activities.js' | relative_url }}" defer></script>
