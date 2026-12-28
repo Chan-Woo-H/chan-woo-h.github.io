@@ -7,7 +7,7 @@ name_ko:         "황찬우 黃粲友"      # Hangul and Hanja, shown small unde
 tagline:         "AI Security · Hanyang University"
 role:            "Ph.D. Student (Integrated M.S.–Ph.D.)"
 affiliation:     "Hanyang University"
-affiliation_url: "https://www.hanyang.ac.kr/english/"
+affiliation_url: "https://www.hanyang.ac.kr/home"
 lab:             "Cryptology & Algorithm Lab"
 lab_url:         "https://cryptology-algorithm-lab.github.io/"
 advisor:         "Jae Hong Seo"
